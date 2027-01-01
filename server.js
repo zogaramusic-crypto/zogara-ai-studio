@@ -4,29 +4,15 @@ import helmet from 'helmet';
 import multer from 'multer';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import fs from 'node:fs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
 const port = Number(process.env.PORT || 3000);
-const uploadsDir = path.join(__dirname, 'uploads');
-fs.mkdirSync(uploadsDir, { recursive: true });
-const upload = multer({
-  dest: uploadsDir,
-  limits: { fileSize: 100 * 1024 * 1024 },
-  fileFilter: (_req, file, cb) => {
-    const allowed = file.fieldname === 'image'
-      ? /^image\/(jpeg|png|webp|gif)$/.test(file.mimetype)
-      : file.fieldname === 'audio'
-        ? /^audio\/(mpeg|mp3|wav|x-wav|mp4|x-m4a|aac|ogg)$/.test(file.mimetype)
-        : false;
-    cb(allowed ? null : new Error('Unsupported file type.'), allowed);
-  }
-});
+const upload = multer({ dest: path.join(__dirname, 'uploads'), limits: { fileSize: 100 * 1024 * 1024 } });
 
 app.use(helmet({ contentSecurityPolicy: false }));
 app.use(express.json({ limit: '2mb' }));
-app.use(express.static(__dirname));
+app.use(express.static(path.join(__dirname, 'public')));
 
 app.get('/api/health', (_req, res) => res.json({ ok: true, app: 'ZOGARA AI STUDIO', mode: process.env.APP_MODE || 'private' }));
 app.get('/api/providers', (_req, res) => {
@@ -52,5 +38,5 @@ app.post('/api/generate', upload.fields([{ name: 'image', maxCount: 1 }, { name:
   return res.status(501).json({ error: `The ${provider} adapter is not implemented yet. The secure connection point is ready; the next build step is wiring the provider's current API contract.`, code: 'ADAPTER_PENDING' });
 });
 
-app.get('*', (_req, res) => res.sendFile(path.join(__dirname, 'index.html')));
+app.get('*', (_req, res) => res.sendFile(path.join(__dirname, 'public', 'index.html')));
 app.listen(port, () => console.log(`ZOGARA AI STUDIO running at http://localhost:${port}`));

@@ -1,30 +1,35 @@
-# ZOGARA AI STUDIO — Mobile Edition v0.2.0
+# ZOGARA AI STUDIO — Mobile Edition v0.3.0
 
-A phone-first installable web app/PWA starter. It is designed to be managed entirely from an Android phone.
+Phone-first installable PWA designed to be managed from Android.
+
+## New in v0.3.0 — free AI generation handoff
+- Free community model launchers for LTX Video on Hugging Face and Wan 2.2 through NiftyVid.
+- Text-to-video and image-to-video generation are opened in their own hosted demo pages.
+- Copy-prompt helper for moving a prompt into the hosted model.
+- Import downloaded MP4/WebM clips back into ZOGARA for local playback preview.
+- Settings now explain the free community model choices.
 
 ## What works in this free edition
-- Responsive mobile dashboard with bottom navigation.
+- Responsive mobile dashboard and PWA shell.
 - Text-to-video, image-to-video, music-video, lyric-video, loop and editor project workflows.
-- Upload image and audio files from the phone for preview/context.
+- Upload image, music and generated video from the phone.
 - Save project metadata locally in the browser.
-- Create and download a basic animated WebM preview locally in supported mobile browsers; optionally include an uploaded audio track.
-- Offline app shell after first visit (PWA service worker).
+- Create a basic animated WebM preview locally, optionally with uploaded audio, on supported browsers.
+- Preview an imported AI-generated video locally.
 
-## What is not AI-generated yet
-The local animated preview is a designed motion graphic, not an AI-generated video model output. Real text-to-video and image-to-video inference requires a model running on hardware or a third-party hosted inference service. Free hosted services are quota-limited and may change; this version does not call paid APIs or claim unlimited generation.
+## Important limitations
+- AI generation runs on third-party community demo pages, not inside ZOGARA's own backend yet. You generate there, download the result, then import it back into ZOGARA.
+- Free shared GPU demos can have queues, cold starts, rate limits, downtime or changed access. There is no unlimited-free guarantee.
+- Images uploaded to a community generator are sent to that third-party service. Do not upload sensitive or private media.
+- The local animated preview is a motion graphic, not AI-generated footage.
+- Imported videos are previewed locally; this version does not yet create a full multitrack edit or persist large video files across devices.
 
-## Phone-only publishing (free hosting)
-You can publish the static PWA using GitHub Pages from your phone:
-1. Create/sign into a GitHub account in your phone browser.
-2. Create a public repository named `zogara-ai-studio` (or any name).
-3. Upload the contents of this folder to the repository root using GitHub's web upload interface. Upload `index.html`, `styles.css`, `app.js`, `manifest.webmanifest`, `sw.js`, and the other project files. The `public` folder should be the site root for Pages; easiest is to upload the contents of `public/` to the repository root.
-4. Open repository **Settings → Pages** and choose **Deploy from a branch**, branch `main`, folder `/ (root)`, then Save.
-5. After deployment, open the Pages URL in Chrome on Android, use the three-dot menu → **Add to Home screen** (or **Install app** if shown).
-
-For GitHub Pages, upload the contents of `public/` to the repository root. The PWA is static and does not require Node.js or a backend for its local features. Provider settings are informational in this edition.
+## Free phone-only publishing
+1. Create/sign into GitHub from your phone browser.
+2. Create a repository.
+3. Upload the contents of `public/` to the repository root.
+4. Open repository Settings → Pages → Deploy from a branch → `main` → `/ (root)`.
+5. Open the published HTTPS URL in Chrome on Android and choose ⋮ → Add to Home screen.
 
 ## Privacy
-Project metadata is stored in browser localStorage on the device. Uploaded media is not uploaded to a server by the static edition. Clearing browser site data can remove saved project metadata. Do not publish private media or personal information in a public GitHub repository.
-
-## Local server alternative
-The original Node server is retained for later development, but the phone-only static PWA does not require it.
+Project metadata is stored in browser localStorage. Uploaded media is not sent to ZOGARA's server in the static PWA. Media is only sent to a third-party service if you manually upload it there. Clearing browser site data can remove saved project metadata.
