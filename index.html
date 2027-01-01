@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090b10"><meta name="description" content="Your private AI video production studio">
+  <link rel="manifest" href="./manifest.webmanifest"><link rel="stylesheet" href="./styles.css">
+  <title>ZOGARA AI STUDIO</title>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#home"><span class="brand-mark">Z</span><span>ZOGARA <small>AI STUDIO</small></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav-item active" data-view="home"><span>⌂</span> Overview</button>
+      <button class="nav-item" data-view="create"><span>✦</span> Create video <i>NEW</i></button>
+      <button class="nav-item" data-view="projects"><span>▤</span> My projects</button>
+      <div class="side-label tools-label">CREATIVE TOOLS</div>
+      <button class="nav-item" data-tool="music"><span>♫</span> Music video</button>
+      <button class="nav-item" data-tool="image"><span>▧</span> Image to video</button>
+      <button class="nav-item" data-tool="text"><span>✎</span> Text to video</button>
+      <button class="nav-item" data-tool="lyrics"><span>≋</span> Lyric video</button>
+      <button class="nav-item" data-tool="loop"><span>↻</span> Loop maker</button>
+      <button class="nav-item" data-tool="editor"><span>▥</span> Video editor</button>
+      <div class="sidebar-bottom"><div class="private-card"><span class="lock">⌑</span><div><b>Private workspace</b><small>Only for your use</small></div><span class="green-dot"></span></div><button class="nav-item" data-view="settings"><span>⚙</span> Settings</button></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><button class="mobile-menu" id="menuBtn" aria-label="Open menu">☰</button><div class="breadcrumb">Workspace <span>/</span> <b id="crumb">Overview</b></div><div class="top-actions"><span class="private-pill"><span class="green-dot"></span> PRIVATE</span><div class="avatar">Z</div></div></header>
+      <section class="view active" id="view-home">
+        <div class="welcome-row"><div><div class="eyebrow">YOUR CREATIVE SPACE</div><h1>Make something <em>unforgettable.</em></h1><p class="muted">Your personal AI video studio. Turn ideas, images and music into videos.</p></div><button class="primary-btn" data-go="create">＋ Create new video</button></div>
+        <div class="hero-card"><div class="hero-content"><span class="hero-tag">✦ YOUR STUDIO, YOUR RULES</span><h2>From imagination<br>to <span>motion.</span></h2><p>Generate cinematic clips, build music videos and create content for every platform — all in one place.</p><button class="light-btn" data-go="create">Start creating <span>↗</span></button></div><div class="hero-art"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="art-frame"><div class="art-sun"></div><div class="art-mountain"></div><div class="art-horizon"></div><div class="art-caption">CREATE BEYOND LIMITS</div></div><div class="floating-chip chip-top">✦ AI VIDEO</div><div class="floating-chip chip-bottom">♫ MUSIC SYNC</div></div></div>
+        <div class="section-heading"><div><h3>Creative tools</h3><p class="muted">Everything you need to bring your vision to life.</p></div></div>
+        <div class="tool-grid">
+          <button class="tool-card" data-tool="text"><span class="tool-icon purple">✎</span><b>Text to video</b><small>Turn a prompt into a moving scene.</small><span class="card-arrow">↗</span></button>
+          <button class="tool-card" data-tool="image"><span class="tool-icon blue">▧</span><b>Image to video</b><small>Bring still images to life.</small><span class="card-arrow">↗</span></button>
+          <button class="tool-card" data-tool="music"><span class="tool-icon orange">♫</span><b>AI music video</b><small>Build a visual story around your song.</small><span class="card-arrow">↗</span></button>
+          <button class="tool-card" data-tool="lyrics"><span class="tool-icon pink">≋</span><b>Lyric video</b><small>Make lyrics part of the visuals.</small><span class="card-arrow">↗</span></button>
+          <button class="tool-card" data-tool="loop"><span class="tool-icon green">↻</span><b>Seamless loop</b><small>Create looping visual moments.</small><span class="card-arrow">↗</span></button>
+          <button class="tool-card" data-tool="editor"><span class="tool-icon yellow">▥</span><b>Video editor</b><small>Arrange clips and shape your final cut.</small><span class="card-arrow">↗</span></button>
+        </div>
+        <div class="section-heading recent-heading"><div><h3>Recent projects</h3><p class="muted">Your latest creative work.</p></div><button class="text-btn" data-go="projects">View all ↗</button></div>
+        <div class="project-grid" id="recentProjects"><div class="empty-project"><span>▧</span><b>Your projects will appear here</b><small>Create your first video to get started.</small></div></div>
+      </section>
+      <section class="view" id="view-create">
+        <div class="page-heading"><div class="eyebrow">VIDEO WORKSHOP</div><h1>Create your <em>next video.</em></h1><p class="muted">Choose a workflow, describe your vision and prepare your generation.</p></div>
+        <div class="creator-layout"><div class="creator-panel">
+          <div class="field-label">CHOOSE YOUR WORKFLOW</div><div class="mode-grid">
+            <button class="mode-card selected" data-mode="text-to-video"><span>✎</span><b>Text to video</b><small>Generate from a prompt</small></button>
+            <button class="mode-card" data-mode="image-to-video"><span>▧</span><b>Image to video</b><small>Animate an image</small></button>
+            <button class="mode-card" data-mode="music-video"><span>♫</span><b>Music video</b><small>Visuals for your song</small></button>
+            <button class="mode-card" data-mode="lyric-video"><span>≋</span><b>Lyric video</b><small>Lyrics and motion</small></button>
+            <button class="mode-card" data-mode="loop"><span>↻</span><b>Seamless loop</b><small>Loopable short clip</small></button>
+            <button class="mode-card" data-mode="editor"><span>▥</span><b>Video editor</b><small>Plan a video edit</small></button>
+          </div>
+          <div class="field-label prompt-label">YOUR CREATIVE PROMPT</div><textarea id="prompt" rows="5" placeholder="Describe the scene, camera movement, atmosphere, lighting and visual style..."></textarea><div class="prompt-foot"><span>Tip: Describe the subject, movement, camera and mood.</span><span id="charCount">0 / 1500</span></div>
+          <div class="upload-row"><label class="upload-box" for="imageFile"><span class="upload-symbol">▧</span><b>Add image</b><small>PNG, JPG, WEBP</small><input type="file" id="imageFile" accept="image/*"></label><label class="upload-box" for="audioFile"><span class="upload-symbol">♫</span><b>Add music</b><small>MP3, WAV, M4A</small><input type="file" id="audioFile" accept="audio/*"></label></div><div class="file-list" id="fileList"></div>
+          <div class="settings-grid"><div><label class="field-label" for="provider">AI MODEL</label><select id="provider"><option value="runway">Runway</option><option value="kling">Kling</option><option value="fal">fal.ai</option><option value="replicate">Replicate</option></select></div><div><label class="field-label" for="ratio">ASPECT RATIO</label><select id="ratio"><option value="9:16">9:16 · TikTok / Reels</option><option value="16:9">16:9 · YouTube</option><option value="1:1">1:1 · Square</option></select></div><div><label class="field-label" for="duration">CLIP LENGTH</label><select id="duration"><option value="5">5 seconds</option><option value="10">10 seconds</option><option value="15">15 seconds</option></select></div><div><label class="field-label" for="quality">QUALITY</label><select id="quality"><option value="standard">Standard</option><option value="high">High (if supported)</option></select></div></div>
+          <div class="cost-note"><span>ⓘ</span><span>AI generation may incur provider charges. Check model pricing before connecting an API. No generation charge is made in this starter build.</span></div>
+          <button class="primary-btn generate-btn" id="generateBtn">✦ Save video project</button><button class="secondary-btn local-render-btn" id="localRenderBtn" type="button">▶ Create free animated preview</button><div class="status-message" id="statusMessage" role="status"></div><div class="render-note">Free local preview: exports an animated WebM from your phone browser. It is not AI-generated footage.</div>
+        </div><aside class="preview-panel"><div class="preview-top"><b>Preview canvas</b><span class="preview-live">● READY</span></div><div class="preview-canvas" id="previewCanvas"><div class="preview-placeholder"><div class="preview-play">▶</div><b>Your video preview</b><small>Your generated video will appear here.</small></div></div><div class="preview-meta"><div><small>FORMAT</small><b id="previewRatio">9:16 Vertical</b></div><div><small>DURATION</small><b id="previewDuration">5 seconds</b></div></div><div class="provider-status"><div class="provider-status-icon">⌘</div><div><b>Model connection</b><small id="providerStatus">Checking provider setup…</small></div><span class="status-dot" id="providerDot"></span></div><div class="preview-disclaimer">This is a working interface prototype. Live AI rendering activates after provider API adapters and credentials are configured.</div></aside></div>
+      </section>
+      <section class="view" id="view-projects"><div class="page-heading"><div class="eyebrow">YOUR LIBRARY</div><h1>My <em>projects.</em></h1><p class="muted">Your saved video concepts and generation history.</p></div><div class="project-grid" id="allProjects"><div class="empty-project"><span>▤</span><b>No projects yet</b><small>Your saved projects will show up here.</small></div></div></section>
+      <section class="view" id="view-settings"><div class="page-heading"><div class="eyebrow">PREFERENCES</div><h1>Studio <em>settings.</em></h1><p class="muted">Private workspace and provider connection overview.</p></div><div class="settings-card"><h3>AI model connections</h3><p class="muted">Provider keys are stored on your own server in the .env file, never in the browser.</p><div id="providerList" class="provider-list"></div></div><div class="settings-card"><h3>Privacy</h3><div class="setting-line"><div><b>Private workspace</b><small>This starter is designed for local, personal use. Add authentication before exposing it to the internet.</small></div><span class="green-dot"></span></div><div class="setting-line"><div><b>Local project history</b><small>Project metadata is currently saved in this browser on this device.</small></div><span class="green-dot"></span></div></div><div class="settings-card"><h3>Install on your phone</h3><p class="muted">When hosted over HTTPS, use your browser's “Add to Home Screen” option to install the app-like experience.</p><button class="secondary-btn" id="installBtn" disabled>Install app <span>↗</span></button></div></section>
+      <footer> ZOGARA AI STUDIO <span>PRIVATE CREATIVE WORKSPACE</span><span>V0.2.0 MOBILE</span></footer>
+    </main>
+  </div>
+  <nav class="mobile-tabs" aria-label="Main navigation">
+    <button class="tab active" data-view="home"><span>⌂</span>Home</button>
+    <button class="tab" data-view="create"><span>✦</span>Create</button>
+    <button class="tab" data-view="projects"><span>▤</span>Projects</button>
+    <button class="tab" data-view="settings"><span>⚙</span>Settings</button>
+  </nav>
+  <script src="./app.js"></script>
+</body></html>
