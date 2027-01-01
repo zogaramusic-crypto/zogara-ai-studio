@@ -1,7 +1,13 @@
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 let currentMode = 'text-to-video';
-let projects = JSON.parse(localStorage.getItem('zogara-projects') || '[]');
+let projects = [];
+try {
+  const storedProjects = JSON.parse(localStorage.getItem('zogara-projects') || '[]');
+  if (Array.isArray(storedProjects)) projects = storedProjects;
+} catch {
+  localStorage.removeItem('zogara-projects');
+}
 let installPrompt = null;
 const modeNames = {'text-to-video':'Text to video','image-to-video':'Image to video','music-video':'AI music video','lyric-video':'Lyric video','loop':'Seamless loop','editor':'Video editor'};
 function navigate(view){$$('.view').forEach(v=>v.classList.toggle('active',v.id===`view-${view}`));$$('.nav-item').forEach(n=>n.classList.toggle('active',n.dataset.view===view));$('#crumb').textContent=({home:'Overview',create:'Create video',projects:'My projects',settings:'Settings'})[view]||view;$('#sidebar').classList.remove('open');if(view==='projects')renderProjects();if(view==='settings')loadProviders();}
